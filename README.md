@@ -15,7 +15,7 @@ Multi-agent monitoring system that detects cross-chain bridge exploits in second
 ```
 Bridge Events → [Agent 1: Monitor] → [Agent 2: Detector] → [Agent 3: Scorer] → [Agent 4: Reporter]
                  (Deterministic)        (LLM: mimo-v2.5)    (LLM: mimo-v2.5)    (LLM: mimo-v2.5)
-                                                             (mimo-100t deep)
+                                                             (mimo-v2.5pro deep)
 ```
 
 | Agent | Type | Purpose | Token Cost |
@@ -133,7 +133,7 @@ bridgeguard/
 
 - **Sub-30s detection** — From on-chain event to operator alert
 - **Multi-agent pipeline** — 4 specialized agents with short-circuit
-- **Tiered model routing** — mimo-v2.5 default, mimo-100t for critical cases
+- **Tiered model routing** — mimo-v2.5 default, mimo-v2.5pro for critical cases
 - **Per-agent token tracking** — SQLite with full audit trail
 - **Rich CLI** — Beautiful terminal output with progress bars
 - **REST API** — FastAPI with WebSocket live alerts
@@ -158,7 +158,7 @@ bridgeguard/
 | Model | Purpose | When |
 |-------|---------|------|
 | `mimo-v2.5` | Primary analysis | All LLM agents (default) |
-| `mimo-100t` | Deep re-scoring | High-novelty anomalies (score ≥ 0.85) |
+| `mimo-v2.5pro` | Deep re-scoring | High-novelty anomalies (score ≥ 0.85) |
 
 ---
 
