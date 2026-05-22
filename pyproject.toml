@@ -1,0 +1,37 @@
+[project]
+name = "bridgeguard"
+version = "0.1.0"
+description = "Multi-agent cross-chain bridge security monitoring system powered by MiMo API"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "openai>=1.0",
+    "httpx>=0.25",
+    "click>=8.0",
+    "rich>=13.0",
+    "fastapi>=0.100",
+    "uvicorn>=0.23",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.0",
+    "respx>=0.20",
+]
+
+[project.scripts]
+bridgeguard = "bridgeguard.cli:cli"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
